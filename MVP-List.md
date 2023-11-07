@@ -1,5 +1,3 @@
-# Project Documentation
-
 ## 1. Hosting
 
 [Provide information about the hosting services you are using and any relevant details.]
