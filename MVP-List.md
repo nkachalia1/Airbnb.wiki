@@ -1,6 +1,3 @@
-Welcome to the Airbnb wiki!
-
-
 1. Hosting
 2. New account creation, login and guest/demo login
 3. Feature 1
