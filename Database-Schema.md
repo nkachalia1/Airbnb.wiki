@@ -31,7 +31,7 @@
 
 + `owner_id` references `users`
 + index on `owner_id`
-+ `belongs_to :owner`
++ `belongs_to :user`
   
 ## `bookings`
 | **column name**       | **data type** | **details**                   |
@@ -47,4 +47,4 @@
 
 + `owner_id` references `users`  
 + index on `[:owner_id, :guest_id], unique: true`
-+ `belongs_to :guest`
++ `belongs_to :user`
