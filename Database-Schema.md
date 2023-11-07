@@ -2,64 +2,46 @@
 
 ### users:
 
-```sql
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    username VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    password_digest VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+| **column name**       | **data type** | **details**                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | bigint    | not null, primary key     |
+| `username`        | string    | not null, indexed, unique |
+| `email`           | string    | not null, indexed, unique |         
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 
++ index on `username, unique: true`
++ index on `email, unique: true`
++ index on `session_token, unique: true`
++ `has_many :chirps`
++ `has_many :likes`
+  
+## `chirps`
+| **column name**       | **data type** | **details**                   |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | bigint    | not null, primary key          |
+| `body`               | string    | not null                       |
+| `author_id`          | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
 
++ `author_id` references `users`
++ index on `author_id`
++ `belongs_to :author`
+  
+## `likes`
+| **column name**       | **data type** | **details**                   |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | bigint    | not null, primary key          |
+| `user_id`         | bigint    | not null, indexed, foreign key |
+| `chirp_id`        | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 
-Certainly! You can present each table in a tabular format on GitHub Wiki using markdown. Here's how you can represent the Airbnb-like database schema in table form:
-
-### Users Table
-
-| Column Name    | Data Type    | Details                        |
-| -------------- | ------------ | ------------------------------ |
-| id             | SERIAL       | PRIMARY KEY                    |
-| username       | VARCHAR(255) | NOT NULL                       |
-| email          | VARCHAR(255) | NOT NULL                       |
-| password_digest| VARCHAR(255) | NOT NULL                       |
-| created_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-| updated_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-
-### Listings Table
-
-| Column Name    | Data Type    | Details                        |
-| -------------- | ------------ | ------------------------------ |
-| id             | SERIAL       | PRIMARY KEY                    |
-| title          | VARCHAR(255) | NOT NULL                       |
-| description    | TEXT         |                                |
-| price          | DECIMAL(10,2)| NOT NULL                       |
-| owner_id       | INTEGER      | NOT NULL, REFERENCES users(id) |
-| created_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-| updated_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-
-### Bookings Table
-
-| Column Name    | Data Type    | Details                        |
-| -------------- | ------------ | ------------------------------ |
-| id             | SERIAL       | PRIMARY KEY                    |
-| guest_id       | INTEGER      | NOT NULL, REFERENCES users(id) |
-| listing_id     | INTEGER      | NOT NULL, REFERENCES listings(id) |
-| check_in_date  | DATE         | NOT NULL                       |
-| check_out_date | DATE         | NOT NULL                       |
-| total_price    | DECIMAL(10,2)| NOT NULL                       |
-| created_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-| updated_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-
-### Reviews Table
-
-| Column Name    | Data Type    | Details                        |
-| -------------- | ------------ | ------------------------------ |
-| id             | SERIAL       | PRIMARY KEY                    |
-| user_id        | INTEGER      | NOT NULL, REFERENCES users(id) |
-| listing_id     | INTEGER      | NOT NULL, REFERENCES listings(id) |
-| rating         | INTEGER      | NOT NULL                       |
-| comment        | TEXT         |                                |
-| created_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
-| updated_at     | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP      |
++ `user_id` references `users`  
++ `chirp_id` references `chirps`
++ index on `[:chirp_id, :user_id], unique: true`
++ `belongs_to :chirp`
++ `belongs_to :user`
