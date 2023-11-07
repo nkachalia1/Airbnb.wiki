@@ -15,33 +15,36 @@
 + index on `username, unique: true`
 + index on `email, unique: true`
 + index on `session_token, unique: true`
-+ `has_many :chirps`
-+ `has_many :likes`
++ `has_many :listings`
++ `has_many :bookings`
   
-## `chirps`
+## `listings`
 | **column name**       | **data type** | **details**                   |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | bigint    | not null, primary key          |
-| `body`               | string    | not null                       |
-| `author_id`          | integer   | not null, indexed, foreign key |
+| `title`              | string    | not null                       |
+| `description`        | string    | not null                       |
+| `owner_id`           | integer   | not null, indexed, foreign key |
+| `price`              | float     | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
-+ `author_id` references `users`
-+ index on `author_id`
-+ `belongs_to :author`
++ `owner_id` references `users`
++ index on `owner_id`
++ `belongs_to :owner`
   
-## `likes`
+## `bookings`
 | **column name**       | **data type** | **details**                   |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | bigint    | not null, primary key          |
-| `user_id`         | bigint    | not null, indexed, foreign key |
-| `chirp_id`        | integer   | not null, indexed, foreign key |             
+| `owner_id`        | bigint    | not null, indexed, foreign key |
+| `guest_id`        | integer   | not null, indexed, foreign key |    
+| `price`           | float     | not null                       |
+| `check_in_date`   | datetime  | not null                       |
+| `check_out_date`  | datetime  | not null                       |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`  
-+ `chirp_id` references `chirps`
-+ index on `[:chirp_id, :user_id], unique: true`
-+ `belongs_to :chirp`
-+ `belongs_to :user`
++ `owner_id` references `users`  
++ index on `[:owner_id, :guest_id], unique: true`
++ `belongs_to :guest`
