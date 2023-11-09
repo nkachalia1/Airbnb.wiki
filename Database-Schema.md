@@ -26,6 +26,11 @@
 | `description`        | string    | not null                       |
 | `owner_id`           | integer   | not null, indexed, foreign key |
 | `price`              | float     | not null                       |
+| `capacity`           | float     | not null                       |
+| `beds`               | float     | not null                       |
+| `bath `              | float     | not null                       |
+| `lat`                | float     | not null                       |
+| `lng`                | float     | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
