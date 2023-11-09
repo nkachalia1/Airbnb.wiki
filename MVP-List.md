@@ -13,6 +13,7 @@
 ## 4. Reservations - CRUD - 11/18/23
 
 - **Users can reserve a residence only when logged in**
+- **Reservations cannot be made for the same location on the same date**
 
 ## 5. Locations - Google Maps - 11/21/23
 
