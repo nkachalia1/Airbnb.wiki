@@ -35,8 +35,8 @@
 | `updated_at`         | datetime  | not null                       |
 
 + `owner_id` references `users`
-+ index on `owner_id`
-+ `belongs_to :user`
++ index on `[:owner_id, :title], unique: true`
++ `belongs_to :owner`
   
 ## `bookings`
 | **column name**       | **data type** | **details**                   |
@@ -52,4 +52,5 @@
 
 + `owner_id` references `users`  
 + index on `[:owner_id, :guest_id], unique: true`
-+ `belongs_to :user`
++ `belongs_to :guest`
++ `belongs_to :listing`
