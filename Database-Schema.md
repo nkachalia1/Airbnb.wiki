@@ -54,3 +54,16 @@
 + index on `[:owner_id, :guest_id], unique: true`
 + `belongs_to :guest`
 + `belongs_to :listing`
+
+## `reviews`
+| **column name**       | **data type** | **details**                   |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | bigint    | not null, primary key          |
+| `owner_id`        | bigint    | not null, indexed, foreign key |
+| `description`     | datetime  | not null                       |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `owner_id` references `users`  
++ `belongs_to :owner`
++ `belongs_to :listing`
