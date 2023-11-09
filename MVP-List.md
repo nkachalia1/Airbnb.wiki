@@ -1,3 +1,5 @@
+Welcome to Airbnb, where you can create home listings and book reservations.
+
 ## 1. Hosting - 11/12/23
 
 ## 2. New Account Creation, Login, and Guest/Demo Login - 11/14/23
